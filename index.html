@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BazaarKart.in — India's Online Shopping Destination | Fashion, Ethnic, Tech & Jewellery</title>
+
+  <link rel="shortcut icon" href="./assets/images/logo/favicon.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/indian-theme.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="overlay" data-overlay></div>
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+
+  <!--
+    - WELCOME OFFER MODAL
+  -->
+  <div class="modal closed" data-modal>
+    <div class="modal-close-overlay" data-modal-overlay></div>
+    <div class="modal-content">
+      <button class="modal-close-btn" data-modal-close aria-label="Close welcome offer">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <div class="newsletter-img">
+        <img src="./assets/images/newsletter.png" alt="Subscribe to BazaarKart festive alerts" width="400" height="400">
+      </div>
+
+      <div class="newsletter">
+        <form id="newsletter-form">
+          <div class="newsletter-header">
+            <h3 class="newsletter-title">Namaste! Flat ₹250 Off</h3>
+            <p class="newsletter-desc">
+              Subscribe to <b>BazaarKart.in</b> for festive flash sales, early Big Bazaar Days access &amp; coupon code <b>NAMASTE250</b>.
+            </p>
+          </div>
+
+          <input type="email" name="email" class="email-field" placeholder="Enter your email address" required>
+          <button type="submit" class="btn-newsletter">Claim ₹250 Voucher</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    - LIVE SOCIAL PROOF NOTIFICATION TOAST
+  -->
+  <div class="notification-toast" data-toast>
+    <button class="toast-close-btn" data-toast-close aria-label="Close notification">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <div class="toast-banner">
+      <img src="./assets/images/products/saree-banarasi.jpg" alt="Banarasi Silk Zari Saree" width="80" height="70" id="toast-img">
+    </div>
+
+    <div class="toast-detail">
+      <p class="toast-message" id="toast-buyer">Ananya R. from Mumbai just bought</p>
+      <p class="toast-title" id="toast-product">Banarasi Silk Zari Saree</p>
+      <p class="toast-meta"><time id="toast-time">2 minutes ago</time></p>
+    </div>
+  </div>
+
+  <!--
+    - HEADER
+  -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <ul class="header-social-container">
+          <li><a href="#footer" class="social-link" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a></li>
+          <li><a href="#footer" class="social-link" aria-label="Twitter"><ion-icon name="logo-twitter"></ion-icon></a></li>
+          <li><a href="#footer" class="social-link" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+          <li><a href="#footer" class="social-link" aria-label="YouTube"><ion-icon name="logo-youtube"></ion-icon></a></li>
+        </ul>
+
+        <div class="header-alert-news">
+          <p id="shipping-announcement">
+            <b>Free Pan-India Delivery</b> on orders above ₹499 &bull; Extra 10% off via UPI
+          </p>
+        </div>
+
+        <div class="header-top-actions">
+          <select name="currency" id="currency-select" aria-label="Currency">
+            <option value="INR" selected>INR ₹</option>
+            <option value="USD">USD $</option>
+            <option value="AED">AED د.إ</option>
+          </select>
+
+          <select name="language" id="language-select" aria-label="Language">
+            <option value="en-IN" selected>English (IN)</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="ta-IN">தமிழ்</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <a href="#top" class="header-logo">
+          <img src="./assets/images/logo/logo.svg" alt="BazaarKart India logo" width="165" height="36">
+        </a>
+
+        <button class="pincode-pill" id="open-pincode-btn" type="button" title="Change delivery pincode">
+          <ion-icon name="location-outline"></ion-icon>
+          <div>
+            <span class="pincode-label">Deliver to</span>
+            <span class="pincode-value" id="header-pincode-display">400001 • Mumbai</span>
+          </div>
+        </button>
+
+        <div class="header-search-container">
+          <input type="search" name="search" id="search-input" class="search-field"
+            placeholder="Search kurtas, sarees, watches, footwear, brands..." autocomplete="off">
+
+          <button class="search-btn" id="search-submit-btn" type="button" aria-label="Search products">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+
+          <div class="search-suggestions" id="search-suggestions"></div>
+        </div>
+
+        <div class="header-user-actions">
+          <button class="action-btn" id="open-orders-btn" type="button" title="My Orders & Account" aria-label="My Orders">
+            <ion-icon name="person-outline"></ion-icon>
+          </button>
+
+          <button class="action-btn" id="open-wishlist-btn" type="button" title="Wishlist" aria-label="Wishlist">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span class="count" id="header-wishlist-count">0</span>
+          </button>
+
+          <button class="action-btn" id="open-cart-btn" type="button" title="Shopping Bag" aria-label="Shopping Bag">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span class="count" id="header-cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="desktop-navigation-menu">
+      <div class="container">
+        <ul class="desktop-menu-category-list">
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="all">Home</a>
+          </li>
+
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="all">Categories</a>
+
+            <div class="dropdown-panel">
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#catalog-section" data-cat-filter="watches-tech">Electronics &amp; Audio</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="watches-tech">Smartwatches</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="watches-tech">Analog Chronographs</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="watches-tech">TWS Earbuds</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="watches-tech">Bluetooth Speakers</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="watches-tech">Grooming Tech</a></li>
+                <li class="panel-list-item">
+                  <a href="#catalog-section" data-cat-filter="watches-tech">
+                    <img src="./assets/images/electronics-banner-1.jpg" alt="Tech & Audio Sale" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#catalog-section" data-cat-filter="mens-fashion">Khadi &amp; Menswear</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="mens-fashion">Terracotta Khadi Shirts</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="mens-fashion">Quilted Winter Jackets</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="footwear">Zardozi Bridal Mojari</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="footwear">Saffron Knit Sneakers</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="footwear">Agra Suede Boots</a></li>
+                <li class="panel-list-item">
+                  <a href="#catalog-section" data-cat-filter="mens-fashion">
+                    <img src="./assets/images/indian-banner-3.jpg" alt="Khadi & Menswear" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#catalog-section" data-cat-filter="ethnic-women">Sarees &amp; Ayurveda</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="ethnic-women">Banarasi Silk Sarees</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="ayurveda-beauty">Kumkumadi Saffron Elixir</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="ayurveda-beauty">Kannauj Mogra Attar</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="ayurveda-beauty">Amla &amp; Bhringraj Oil</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="home-festive">Moradabad Brass Urli</a></li>
+                <li class="panel-list-item">
+                  <a href="#catalog-section" data-cat-filter="ethnic-women">
+                    <img src="./assets/images/indian-banner-1.jpg" alt="Festive Sarees & Brass" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+
+              <ul class="dropdown-panel-list">
+                <li class="menu-title"><a href="#catalog-section" data-cat-filter="jewellery">Jewellery &amp; Gifts</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="jewellery">Kundan Jhumkas</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="jewellery">Zircon Rings</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="jewellery">Oxidised Pendants</a></li>
+                <li class="panel-list-item"><a href="#deal-of-the-day">Deal of the Day</a></li>
+                <li class="panel-list-item"><a href="#catalog-section" data-cat-filter="footwear">Running &amp; Trek Shoes</a></li>
+                <li class="panel-list-item">
+                  <a href="#catalog-section" data-cat-filter="watches-tech">
+                    <img src="./assets/images/electronics-banner-2.jpg" alt="Gadget Deals" width="250" height="119">
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="mens-fashion">Khadi &amp; Men's</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="mens-fashion">Terracotta Khadi Shirts</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="mens-fashion">Indigo Winter Jackets</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="footwear">Agra Suede Boots</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="footwear">Saffron Knit Sneakers</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="ethnic-women">Sarees &amp; Ethnic</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="ethnic-women">Banarasi Silk Sarees</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="footwear">Zardozi Bridal Mojari</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="ayurveda-beauty">Kumkumadi Saffron Elixir</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="ayurveda-beauty">Kannauj Mogra Attar</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="jewellery">Silver &amp; Jewellery</a>
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="jewellery">Oxidised Silver Bangles</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="jewellery">Solitaire Zircon Rings</a></li>
+              <li class="dropdown-item"><a href="#catalog-section" data-cat-filter="jewellery">Silver Kurti Pendants</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="home-festive">Brass &amp; Chai</a>
+          </li>
+
+          <li class="menu-category">
+            <a href="#catalog-section" class="menu-title" data-cat-filter="watches-tech">Watches &amp; Tech</a>
+          </li>
+
+          <li class="menu-category">
+            <a href="#deal-of-the-day" class="menu-title">Festive Deals</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-navigation">
+      <button class="action-btn" data-mobile-menu-open-btn aria-label="Open menu">
+        <ion-icon name="menu-outline"></ion-icon>
+      </button>
+
+      <button class="action-btn" id="mobile-cart-btn" aria-label="Cart">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+        <span class="count" id="mobile-cart-count">0</span>
+      </button>
+
+      <button class="action-btn" id="mobile-home-btn" aria-label="Home">
+        <ion-icon name="home-outline"></ion-icon>
+      </button>
+
+      <button class="action-btn" id="mobile-wishlist-btn" aria-label="Wishlist">
+        <ion-icon name="heart-outline"></ion-icon>
+        <span class="count" id="mobile-wishlist-count">0</span>
+      </button>
+
+      <button class="action-btn" data-mobile-menu-open-btn aria-label="Categories">
+        <ion-icon name="grid-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Mobile Slide Menu -->
+    <nav class="mobile-navigation-menu has-scrollbar" data-mobile-menu>
+      <div class="menu-top">
+        <h2 class="menu-title">BazaarKart Menu</h2>
+        <button class="menu-close-btn" data-mobile-menu-close-btn aria-label="Close menu">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <ul class="mobile-menu-category-list">
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="all">All Products</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="ethnic-women">Sarees &amp; Ethnic</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="mens-fashion">Khadi &amp; Menswear</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="jewellery">Silver &amp; Jewellery</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="footwear">Mojari &amp; Sneakers</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="ayurveda-beauty">Ayurveda &amp; Attar</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="home-festive">Brass &amp; Chai Gifting</a></li>
+        <li class="menu-category"><a href="#catalog-section" class="menu-title" data-cat-filter="watches-tech">Watches &amp; Smart Tech</a></li>
+        <li class="menu-category"><a href="#deal-of-the-day" class="menu-title">Deal of the Day</a></li>
+      </ul>
+
+      <div class="menu-bottom">
+        <ul class="menu-category-list">
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Language</p>
+              <ion-icon name="caret-back-outline" class="caret-back"></ion-icon>
+            </button>
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category"><a href="#" class="submenu-title" data-lang="en-IN">English (IN)</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title" data-lang="hi-IN">हिन्दी (Hindi)</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title" data-lang="ta-IN">தமிழ் (Tamil)</a></li>
+            </ul>
+          </li>
+          <li class="menu-category">
+            <button class="accordion-menu" data-accordion-btn>
+              <p class="menu-title">Currency</p>
+              <ion-icon name="caret-back-outline" class="caret-back"></ion-icon>
+            </button>
+            <ul class="submenu-category-list" data-accordion>
+              <li class="submenu-category"><a href="#" class="submenu-title" data-curr="INR">INR ₹</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title" data-curr="USD">USD $</a></li>
+              <li class="submenu-category"><a href="#" class="submenu-title" data-curr="AED">AED د.إ</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!--
+    - MAIN
+  -->
+  <main id="top">
+
+    <!--
+      - BANNER CAROUSEL
+    -->
+    <div class="banner">
+      <div class="container">
+        <div class="banner-wrapper">
+          <button class="slider-nav-btn prev" id="hero-prev" aria-label="Previous slide">
+            <ion-icon name="chevron-back-outline"></ion-icon>
+          </button>
+          <button class="slider-nav-btn next" id="hero-next" aria-label="Next slide">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </button>
+
+          <div class="slider-container has-scrollbar" id="hero-slider">
+            <div class="slider-item">
+              <img src="./assets/images/indian-banner-1.jpg" alt="Great Indian Festive Saree & Brass Sale" class="banner-img">
+              <div class="banner-content">
+                <span class="banner-tag-row">GREAT INDIAN FESTIVE SALE</span>
+                <p class="banner-subtitle" id="hero-subtitle-1">Handcrafted &amp; Festive Edit</p>
+                <h2 class="banner-title">Banarasi Sarees &amp; Brass Decor</h2>
+                <p class="banner-text">starting at <b data-inr="549">₹549</b></p>
+                <a href="#catalog-section" class="banner-btn" data-cat-filter="ethnic-women">Shop Ethnic</a>
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <img src="./assets/images/indian-banner-2.jpg" alt="Smartwatches & Luxury Tech Sale" class="banner-img">
+              <div class="banner-content">
+                <span class="banner-tag-row">NO-COST EMI + UPI OFFERS</span>
+                <p class="banner-subtitle">Smart Tech &amp; Timepieces</p>
+                <h2 class="banner-title">AMOLED Watches &amp; Chronographs</h2>
+                <p class="banner-text">starting at <b data-inr="2199">₹2,199</b></p>
+                <a href="#catalog-section" class="banner-btn" data-cat-filter="watches-tech">Explore Tech</a>
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <img src="./assets/images/indian-banner-3.jpg" alt="Handloom Khadi & Indian Footwear" class="banner-img">
+              <div class="banner-content">
+                <span class="banner-tag-row">FLAT ₹200 OFF ON UPI</span>
+                <p class="banner-subtitle">Artisan Menswear &amp; Craft</p>
+                <h2 class="banner-title">Khadi Shirts, Mojari &amp; Sneakers</h2>
+                <p class="banner-text">starting at <b data-inr="1199">₹1,199</b></p>
+                <a href="#catalog-section" class="banner-btn" data-cat-filter="mens-fashion">Shop Khadi</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-dots" id="hero-dots">
+            <button class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      - BANK & UPI OFFERS STRIP
+    -->
+    <section class="offers-strip" aria-label="Indian Bank and UPI Offers">
+      <div class="container">
+        <div class="offers-grid">
+          <div class="offer-pill-card">
+            <div class="offer-pill-icon"><ion-icon name="qr-code-outline"></ion-icon></div>
+            <div>
+              <p class="offer-pill-title">UPI Instant Cashback</p>
+              <p class="offer-pill-desc">Use code <b>UPI200</b> for ₹200 off via GPay / PhonePe</p>
+            </div>
+          </div>
+
+          <div class="offer-pill-card">
+            <div class="offer-pill-icon"><ion-icon name="card-outline"></ion-icon></div>
+            <div>
+              <p class="offer-pill-title">HDFC &amp; RuPay Cards</p>
+              <p class="offer-pill-desc">10% instant discount + No-Cost EMI from ₹499/mo</p>
+            </div>
+          </div>
+
+          <div class="offer-pill-card">
+            <div class="offer-pill-icon"><ion-icon name="cash-outline"></ion-icon></div>
+            <div>
+              <p class="offer-pill-title">Cash on Delivery (COD)</p>
+              <p class="offer-pill-desc">Available across 28,000+ Indian pincodes</p>
+            </div>
+          </div>
+
+          <div class="offer-pill-card">
+            <div class="offer-pill-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+            <div>
+              <p class="offer-pill-title">7-Day Easy Exchange</p>
+              <p class="offer-pill-desc">Hassle-free doorstep pickup &amp; GST invoice</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      - CATEGORY STRIP
+    -->
+    <div class="category">
+      <div class="container">
+        <div class="category-item-container has-scrollbar" id="category-strip"></div>
+      </div>
+    </div>
+
+    <!--
+      - PRODUCT SECTION (SIDEBAR + MAIN SHOWCASE)
+    -->
+    <div class="product-container">
+      <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar has-scrollbar" data-mobile-menu>
+          <div class="sidebar-category">
+            <div class="sidebar-top">
+              <h2 class="sidebar-title">Shop by Category</h2>
+              <button class="sidebar-close-btn" data-mobile-menu-close-btn aria-label="Close sidebar">
+                <ion-icon name="close-outline"></ion-icon>
+              </button>
+            </div>
+
+            <ul class="sidebar-menu-category-list" id="sidebar-category-list">
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="ethnic-women">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/dress.svg" alt="Sarees & Ethnic" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Sarees &amp; Ethnic</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="ethnic-women">Banarasi Silk Sarees <data value="42">42</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="ethnic-women">Festive Zari Blouses <data value="28">28</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="mens-fashion">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/tee.svg" alt="Khadi & Menswear" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Khadi &amp; Menswear</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="mens-fashion">Terracotta Khadi Shirts <data value="24">24</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="mens-fashion">Indigo Winter Jackets <data value="14">14</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="footwear">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/shoes.svg" alt="Mojari & Sneakers" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Mojari &amp; Sneakers</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="footwear">Zardozi Bridal Mojari <data value="19">19</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="footwear">Saffron Knit Sneakers <data value="18">18</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="footwear">Agra Suede Boots <data value="14">14</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="jewellery">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/jewelry.svg" alt="Silver & Jewellery" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Silver &amp; Jewellery</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="jewellery">Oxidised Silver Bangles <data value="21">21</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="jewellery">Zircon Rings <data value="11">11</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="jewellery">Silver Kurti Pendants <data value="12">12</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="watches-tech">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/watch.svg" alt="Watches & Tech" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Watches &amp; Tech</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="watches-tech">AMOLED Smartwatches <data value="21">21</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="watches-tech">Chronograph Watches <data value="14">14</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="ayurveda-beauty">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/perfume.svg" alt="Ayurveda & Attar" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Ayurveda &amp; Attar</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="ayurveda-beauty">Kumkumadi Saffron Elixir <data value="14">14</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="ayurveda-beauty">Kannauj Mogra Attar <data value="15">15</data></a></li>
+                </ul>
+              </li>
+
+              <li class="sidebar-menu-category">
+                <button class="sidebar-accordion-menu" data-accordion-btn data-cat-filter="home-festive">
+                  <div class="menu-title-flex">
+                    <img src="./assets/images/icons/coat.svg" alt="Brass & Chai Gifting" width="20" height="20" class="menu-title-img">
+                    <p class="menu-title">Brass &amp; Chai Gifting</p>
+                  </div>
+                  <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  </div>
+                </button>
+                <ul class="sidebar-submenu-category-list" data-accordion>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="home-festive">Moradabad Brass Urli <data value="12">12</data></a></li>
+                  <li class="sidebar-submenu-category"><a href="#catalog-section" class="sidebar-submenu-title" data-cat-filter="home-festive">Masala Chai Gift Tins <data value="12">12</data></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="product-showcase">
+            <h3 class="showcase-heading">India's Best Sellers</h3>
+            <div class="showcase-wrapper">
+              <div class="showcase-container" id="sidebar-bestsellers"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN PRODUCT COLUMN -->
+        <div class="product-box">
+
+          <!-- PRODUCT MINIMAL: NEW ARRIVALS / TRENDING / TOP RATED -->
+          <div class="product-minimal" id="minimal-showcase"></div>
+
+          <!-- DEAL OF THE DAY -->
+          <div class="product-featured" id="deal-of-the-day">
+            <h2 class="title">Deal of the Day &bull; Maha Bachat</h2>
+            <div class="showcase-wrapper has-scrollbar" id="deals-wrapper"></div>
+          </div>
+
+          <!-- PRODUCT GRID -->
+          <div class="product-main" id="catalog-section">
+            <div class="catalog-toolbar">
+              <h2 class="title">Trending Across India</h2>
+              <div class="catalog-controls">
+                <span class="catalog-count" id="catalog-count">Showing 20 products</span>
+                <select id="sort-select" class="sort-select" aria-label="Sort products">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="discount">Highest % Discount</option>
+                  <option value="rating">Customer Top Rated</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-tabs" id="filter-tabs"></div>
+
+            <div class="active-search-banner" id="active-search-banner">
+              <span id="active-search-text"></span>
+              <button type="button" class="clear-filter-btn" id="clear-filters-btn">Reset Filters</button>
+            </div>
+
+            <div class="product-grid" id="product-grid"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!--
+      - TESTIMONIALS, CTA & SERVICE
+    -->
+    <div>
+      <div class="container">
+        <div class="testimonials-box">
+
+          <div class="testimonial">
+            <h2 class="title">Shopper Stories</h2>
+            <div class="testimonial-card" id="testimonial-card">
+              <img src="./assets/images/testimonial-1.jpg" alt="Ananya Deshmukh" class="testimonial-banner" width="80" height="80" id="testimonial-avatar">
+              <p class="testimonial-name" id="testimonial-name">Ananya Deshmukh</p>
+              <p class="testimonial-title" id="testimonial-role">Verified Buyer &bull; Pune, Maharashtra</p>
+              <img src="./assets/images/icons/quotes.svg" alt="quotation" class="quotation-img" width="26">
+              <p class="testimonial-desc" id="testimonial-quote">
+                Ordered Kundan jhumkas and a Jaipuri wrap dress before Diwali. Arrived in 36 hours via Express Delivery with Cash on Delivery!
+              </p>
+              <div class="testimonial-dots" id="testimonial-dots">
+                <button class="testimonial-dot active" data-tidx="0" aria-label="Testimonial 1"></button>
+                <button class="testimonial-dot" data-tidx="1" aria-label="Testimonial 2"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-container">
+            <img src="./assets/images/cta-banner.jpg" alt="Great Indian Festive Collection" class="cta-banner">
+            <a href="#catalog-section" class="cta-content" data-cat-filter="ethnic-women">
+              <p class="discount">Up to 55% Off + UPI Cashback</p>
+              <h2 class="cta-title">Great Indian Festive Collection</h2>
+              <p class="cta-text">Starting @ <span data-inr="499">₹499</span></p>
+              <button type="button" class="cta-btn">Explore Collection</button>
+            </a>
+          </div>
+
+          <div class="service">
+            <h2 class="title">The BazaarKart Promise</h2>
+            <div class="service-container">
+              <a href="#catalog-section" class="service-item">
+                <div class="service-icon"><ion-icon name="rocket-outline"></ion-icon></div>
+                <div class="service-content">
+                  <h3 class="service-title">Pan-India Express</h3>
+                  <p class="service-desc">28,000+ Pincodes Covered</p>
+                </div>
+              </a>
+
+              <a href="#catalog-section" class="service-item">
+                <div class="service-icon"><ion-icon name="cash-outline"></ion-icon></div>
+                <div class="service-content">
+                  <h3 class="service-title">Pay on Delivery</h3>
+                  <p class="service-desc">Cash, UPI &amp; Card on Doorstep</p>
+                </div>
+              </a>
+
+              <a href="#catalog-section" class="service-item">
+                <div class="service-icon"><ion-icon name="call-outline"></ion-icon></div>
+                <div class="service-content">
+                  <h3 class="service-title">Desi Care Support</h3>
+                  <p class="service-desc">Hindi &amp; English • 8AM - 11PM</p>
+                </div>
+              </a>
+
+              <a href="#catalog-section" class="service-item">
+                <div class="service-icon"><ion-icon name="arrow-undo-outline"></ion-icon></div>
+                <div class="service-content">
+                  <h3 class="service-title">7-Day Easy Return</h3>
+                  <p class="service-desc">Instant UPI Refund on Pickup</p>
+                </div>
+              </a>
+
+              <a href="#catalog-section" class="service-item">
+                <div class="service-icon"><ion-icon name="ticket-outline"></ion-icon></div>
+                <div class="service-content">
+                  <h3 class="service-title">GST Invoice &amp; Deals</h3>
+                  <p class="service-desc">Code DESI10 for Extra 10% Off</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!--
+      - BLOG
+    -->
+    <div class="blog">
+      <div class="container">
+        <div class="blog-container has-scrollbar" id="blog-container"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!--
+    - FOOTER
+  -->
+  <footer id="footer">
+    <div class="footer-category">
+      <div class="container">
+        <h2 class="footer-category-title">Popular Indian Searches &amp; Brand Directory</h2>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Ethnic &amp; Khadi :</h3>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="ethnic-women">Banarasi Silk Sarees</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="mens-fashion">Terracotta Khadi Shirts</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="mens-fashion">Indigo Winter Jackets</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="home-festive">Moradabad Brass Urli</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="home-festive">Darjeeling Masala Chai</a>
+        </div>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Footwear :</h3>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="footwear">Zardozi Bridal Mojari</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="footwear">Saffron Knit Sneakers</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="footwear">Agra Suede Boots</a>
+        </div>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Silver &amp; Tech :</h3>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="jewellery">Oxidised Silver Bangles</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="jewellery">Zircon Rings</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="jewellery">Silver Kurti Pendants</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="watches-tech">AMOLED Smartwatches</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="watches-tech">Leather Chronographs</a>
+        </div>
+
+        <div class="footer-category-box">
+          <h3 class="category-box-title">Ayurveda &amp; Attar :</h3>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="ayurveda-beauty">Kumkumadi Saffron Elixir</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="ayurveda-beauty">Kannauj Mogra Attar</a>
+          <a href="#catalog-section" class="footer-category-link" data-cat-filter="ayurveda-beauty">Amla &amp; Bhringraj Hair Oil</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <div class="container">
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Popular Categories</h2></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link" data-cat-filter="ethnic-women">Sarees &amp; Ethnic</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link" data-cat-filter="mens-fashion">Khadi &amp; Menswear</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link" data-cat-filter="jewellery">Silver &amp; Jewellery</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link" data-cat-filter="home-festive">Brass &amp; Chai Gifting</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link" data-cat-filter="ayurveda-beauty">Ayurveda &amp; Attar</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Top Deals</h2></li>
+          <li class="footer-nav-item"><a href="#deal-of-the-day" class="footer-nav-link">Maha Bachat Deal</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link">New Arrivals</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link">Under ₹999 Store</a></li>
+          <li class="footer-nav-item"><a href="#catalog-section" class="footer-nav-link">UPI Cashback Offers</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Policies</h2></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Pan-India Shipping</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">7-Day Return Policy</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Terms &amp; Conditions</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">GST &amp; Buyer Protection</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Customer Care</h2></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link" id="footer-track-orders">Track My Orders</a></li>
+          <li class="footer-nav-item"><a href="#" class="footer-nav-link" id="footer-check-pincode">Check Pincode</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Cash on Delivery FAQ</a></li>
+          <li class="footer-nav-item"><a href="#top" class="footer-nav-link">Sell on BazaarKart</a></li>
+        </ul>
+
+        <ul class="footer-nav-list">
+          <li class="footer-nav-item"><h2 class="nav-title">Registered Office</h2></li>
+          <li class="footer-nav-item flex">
+            <div class="icon-box"><ion-icon name="location-outline"></ion-icon></div>
+            <address class="content">
+              BazaarKart India Pvt. Ltd.<br>
+              Outer Ring Road, Bellandur,<br>
+              Bengaluru, Karnataka 560103
+            </address>
+          </li>
+          <li class="footer-nav-item flex">
+            <div class="icon-box"><ion-icon name="call-outline"></ion-icon></div>
+            <a href="tel:+918045687200" class="footer-nav-link">+91 80 4568 7200</a>
+          </li>
+          <li class="footer-nav-item flex">
+            <div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div>
+            <a href="mailto:support@bazaarkart.in" class="footer-nav-link">support@bazaarkart.in</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="payment-badges">
+          <span class="pay-badge upi">BHIM UPI</span>
+          <span class="pay-badge upi">GPay / PhonePe / Paytm</span>
+          <span class="pay-badge">RuPay</span>
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">Mastercard</span>
+          <span class="pay-badge">NetBanking</span>
+          <span class="pay-badge">Cash on Delivery</span>
+        </div>
+
+        <p class="copyright">
+          Copyright &copy; 2026 <a href="#top">BazaarKart India Pvt. Ltd.</a> &bull; Made with &hearts; in India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!--
+    - SHOPPING CART SLIDE-OVER DRAWER
+  -->
+  <aside class="side-drawer" id="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2 class="drawer-title">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+        Shopping Bag (<span id="drawer-cart-count">0</span>)
+      </h2>
+      <button class="drawer-close-btn" data-close-drawers aria-label="Close bag">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="free-ship-banner" id="free-ship-banner">
+      Add items worth ₹499 for <b>FREE Pan-India Delivery</b>
+      <div class="free-ship-progress"><span id="free-ship-bar" style="width: 0%"></span></div>
+    </div>
+
+    <div class="drawer-body" id="cart-drawer-body"></div>
+
+    <div class="drawer-footer" id="cart-drawer-footer">
+      <div class="coupon-row">
+        <input type="text" id="coupon-input" placeholder="Coupon: DESI10 / UPI200">
+        <button type="button" class="coupon-apply-btn" id="apply-coupon-btn">Apply</button>
+      </div>
+      <p class="coupon-hint">Try <code>DESI10</code> (10% off), <code>UPI200</code> (₹200 off), or <code>NAMASTE250</code></p>
+
+      <div id="cart-summary-lines"></div>
+      <button type="button" class="primary-cta-btn" id="proceed-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!--
+    - WISHLIST SLIDE-OVER DRAWER
+  -->
+  <aside class="side-drawer" id="wishlist-drawer" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h2 class="drawer-title">
+        <ion-icon name="heart-outline"></ion-icon>
+        My Wishlist (<span id="drawer-wishlist-count">0</span>)
+      </h2>
+      <button class="drawer-close-btn" data-close-drawers aria-label="Close wishlist">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <!--
+    - PRODUCT QUICK VIEW MODAL
+  -->
+  <div class="app-modal" id="quickview-modal" role="dialog" aria-modal="true">
+    <div class="app-modal-card">
+      <button class="app-modal-close" data-close-app-modal aria-label="Close quick view">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!--
+    - PINCODE CHECKER MODAL
+  -->
+  <div class="app-modal" id="pincode-modal" role="dialog" aria-modal="true">
+    <div class="app-modal-card compact">
+      <button class="app-modal-close" data-close-app-modal aria-label="Close pincode dialog">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <h3 style="font-size: 1.15rem; color: var(--eerie-black); margin-bottom: 6px;">Check Delivery &amp; COD Availability</h3>
+      <p style="font-size: 0.85rem; color: var(--sonic-silver); margin-bottom: 14px;">Enter your 6-digit Indian pincode to check express shipping timelines.</p>
+
+      <form id="pincode-form" class="coupon-row" style="margin-bottom: 12px;">
+        <input type="text" id="pincode-input" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="e.g. 400001, 560001, 110001" required>
+        <button type="submit" class="coupon-apply-btn">Check</button>
+      </form>
+
+      <div id="pincode-result" style="font-size: 0.85rem;"></div>
+    </div>
+  </div>
+
+  <!--
+    - CHECKOUT MODAL (UPI / CARD / COD)
+  -->
+  <div class="app-modal" id="checkout-modal" role="dialog" aria-modal="true">
+    <div class="app-modal-card">
+      <button class="app-modal-close" data-close-app-modal aria-label="Close checkout">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div id="checkout-content"></div>
+    </div>
+  </div>
+
+  <!--
+    - MY ORDERS MODAL
+  -->
+  <div class="app-modal" id="orders-modal" role="dialog" aria-modal="true">
+    <div class="app-modal-card">
+      <button class="app-modal-close" data-close-app-modal aria-label="Close orders">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <h3 style="font-size: 1.2rem; color: var(--eerie-black); margin-bottom: 12px;">My BazaarKart Orders</h3>
+      <div id="orders-list-content"></div>
+    </div>
+  </div>
+
+  <!--
+    - MICRO FEEDBACK TOAST
+  -->
+  <div class="action-feedback" id="action-feedback">
+    <ion-icon name="checkmark-circle"></ion-icon>
+    <span id="action-feedback-text">Added to Bag</span>
+  </div>
+
+  <!--
+    - SCRIPTS
+  -->
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/script.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
